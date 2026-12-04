@@ -6,7 +6,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test test/",
-    "pack:win": "electron-builder --win"
+    "pack:win": "electron-builder --win --x64"
   },
   "keywords": [
     "electron",
@@ -30,9 +30,17 @@
     ],
     "win": {
       "target": [
-        "zip"
-      ],
-      "signAndEditExecutable": false
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Happy",
+      "artifactName": "Happy-Setup-${version}.${ext}"
     }
   }
 }
