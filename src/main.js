@@ -1,9 +1,10 @@
 'use strict';
 
-const { app, BrowserWindow, Menu } = require('electron');
+const { app, BrowserWindow, Menu, globalShortcut } = require('electron');
 const path = require('node:path');
 const { loadConfig } = require('./config');
 const { buildWindowTitle, buildDisguiseCss } = require('./disguise');
+const { BOSS_KEY, registerBossKey, unregisterBossKey } = require('./boss-key');
 
 const WEREAD_URL = 'https://weread.qq.com/';
 
@@ -48,7 +49,19 @@ function createWindow() {
     applyDisguise(mainWindow);
   });
 
+  registerBossShortcut();
   mainWindow.loadURL(WEREAD_URL);
+}
+
+// 老板键：先清理旧绑定，避免窗口重建后仍指向已销毁的窗口
+function registerBossShortcut() {
+  unregisterBossKey(globalShortcut);
+  const ok = registerBossKey(globalShortcut, mainWindow);
+  if (ok) {
+    console.log(`[boss-key] 老板键已启用：${BOSS_KEY}`);
+  } else {
+    console.warn(`[boss-key] 老板键注册失败（可能被其它应用占用）：${BOSS_KEY}`);
+  }
 }
 
 app.whenReady().then(() => {
@@ -62,4 +75,8 @@ app.whenReady().then(() => {
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
+});
+
+app.on('will-quit', () => {
+  unregisterBossKey(globalShortcut);
 });
