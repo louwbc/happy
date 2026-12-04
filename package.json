@@ -1,0 +1,19 @@
+{
+  "name": "solo-happy-disguise",
+  "version": "0.1.0",
+  "description": "把微信读书网页包装成办公文档的 Electron 桌面壳（摸鱼伪装）",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "electron",
+    "weread",
+    "disguise"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
